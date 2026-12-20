@@ -25,7 +25,7 @@ interface PrizeWheelModeProps {
   onCelebration: () => void;
 }
 
-type TurnStage = 'pass-phone' | 'ready-to-spin' | 'spinning' | 'revealed';
+type TurnStage = 'ready-to-spin' | 'spinning' | 'revealed';
 
 export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
   session,
@@ -43,7 +43,7 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
   const [stage, setStage] = useState<TurnStage>(() => {
     if (isCompleted) return 'revealed';
     if (currentTurn?.revealedAt) return 'revealed';
-    return 'pass-phone';
+    return 'ready-to-spin';
   });
   const [spinTrigger, setSpinTrigger] = useState(0);
   const [confirmMasterOpen, setConfirmMasterOpen] = useState(false);
@@ -79,7 +79,7 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
 
   const handleNextPlayer = () => {
     onAdvanceTurn();
-    setStage('pass-phone');
+    setStage('ready-to-spin');
   };
 
   // Completed State
@@ -250,37 +250,7 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
         </button>
       </div>
 
-      {/* Stage 1: Pass the Phone Privacy Screen */}
-      {stage === 'pass-phone' && (
-        <div className="comic-card relative overflow-hidden rounded-3xl bg-[#FFFDF7] p-6 text-center animate-pop-in">
-          <div className="candy-stripe absolute inset-x-0 top-0 h-2.5 border-b-2 border-[#1E2D24]" />
-
-          <div className="mx-auto mt-2 flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-[#1E2D24] bg-[#F7C948] shadow-[3px_3px_0px_#1E2D24]">
-            <LockShieldSvg className="h-10 w-10" />
-          </div>
-
-          <p className="mt-4 font-display text-sm font-bold uppercase tracking-wider text-[#1F6F4A]">
-            Pass the Phone To
-          </p>
-          <h2 className="mt-1 font-display text-3xl font-bold text-[#D63447]">
-            {currentTurn.giver}
-          </h2>
-          <p className="mt-2 text-sm font-semibold text-[#1E2D24]/75">
-            Make sure nobody else is looking at the screen before you spin!
-          </p>
-
-          <button
-            type="button"
-            onClick={() => setStage('ready-to-spin')}
-            className="comic-btn mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1F6F4A] px-6 py-4 font-display text-lg font-bold text-[#FFFDF7] active:translate-y-1"
-          >
-            <span>I&apos;m {currentTurn.giver} — Ready!</span>
-            <ArrowRightSvg className="h-5 w-5" />
-          </button>
-        </div>
-      )}
-
-      {/* Stage 2 & 3: Interactive Prize Wheel */}
+      {/* Stage 1 & 2: Interactive Prize Wheel */}
       {(stage === 'ready-to-spin' || stage === 'spinning') && (
         <div className="comic-card rounded-3xl bg-[#FFFDF7] p-4 text-center">
           <p className="font-display text-sm font-bold text-[#1F6F4A]">
