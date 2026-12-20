@@ -8,6 +8,8 @@ import {
   EyeOpenSvg,
   GiftBoxIllustration,
   LockShieldSvg,
+  SoundOffSvg,
+  SoundOnSvg,
   SparkleStarSvg,
 } from './CartoonIcons';
 import { PrizeWheelCanvas } from './PrizeWheelCanvas';
@@ -15,6 +17,7 @@ import { PrizeWheelCanvas } from './PrizeWheelCanvas';
 interface PrizeWheelModeProps {
   session: DrawSession;
   muted: boolean;
+  onToggleMute: () => void;
   onSpinRevealed: (turnIndex: number) => void;
   onAdvanceTurn: () => void;
   onStartNewDraw: () => void;
@@ -27,6 +30,7 @@ type TurnStage = 'pass-phone' | 'ready-to-spin' | 'spinning' | 'revealed';
 export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
   session,
   muted,
+  onToggleMute,
   onSpinRevealed,
   onAdvanceTurn,
   onStartNewDraw,
@@ -212,25 +216,38 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
 
   return (
     <section className="space-y-4 animate-pop-in" aria-label="Prize Wheel Mode">
-      {/* Turn Progress Header */}
-      <div className="comic-card-sm flex items-center justify-between rounded-2xl bg-[#FFFDF7] px-4 py-2.5">
-        <span className="font-display text-sm font-bold text-[#1F6F4A]">
-          Turn {turnNumber} of {totalTurns}
-        </span>
-        <div className="flex items-center gap-1" aria-hidden="true">
-          {session.assignments.map((_, idx) => (
-            <span
-              key={idx}
-              className={`h-2.5 w-2.5 rounded-full border-[1.5px] border-[#1E2D24] ${
-                idx < session.currentTurnIndex
-                  ? 'bg-[#1F6F4A]'
-                  : idx === session.currentTurnIndex
-                    ? 'bg-[#F7C948]'
-                    : 'bg-[#FDF6E7]'
-              }`}
-            />
-          ))}
+      {/* Turn Progress Header + Wheel Sound Toggle */}
+      <div className="comic-card-sm flex items-center justify-between gap-2 rounded-2xl bg-[#FFFDF7] px-3.5 py-2">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="shrink-0 font-display text-sm font-bold text-[#1F6F4A]">
+            Turn {turnNumber} of {totalTurns}
+          </span>
+          <div className="flex flex-wrap items-center gap-1" aria-hidden="true">
+            {session.assignments.map((_, idx) => (
+              <span
+                key={idx}
+                className={`h-2.5 w-2.5 rounded-full border-[1.5px] border-[#1E2D24] ${
+                  idx < session.currentTurnIndex
+                    ? 'bg-[#1F6F4A]'
+                    : idx === session.currentTurnIndex
+                      ? 'bg-[#F7C948]'
+                      : 'bg-[#FDF6E7]'
+                }`}
+              />
+            ))}
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={onToggleMute}
+          className="comic-btn-sm flex h-8 shrink-0 items-center gap-1 rounded-xl bg-[#FDF6E7] px-2.5 text-xs font-extrabold text-[#1E2D24] active:translate-y-0.5"
+          aria-label={muted ? 'Unmute wheel sounds' : 'Mute wheel sounds'}
+          title={muted ? 'Unmute wheel sounds' : 'Mute wheel sounds'}
+        >
+          {muted ? <SoundOffSvg className="h-4 w-4" /> : <SoundOnSvg className="h-4 w-4" />}
+          <span>{muted ? 'Muted' : 'SFX'}</span>
+        </button>
       </div>
 
       {/* Stage 1: Pass the Phone Privacy Screen */}
