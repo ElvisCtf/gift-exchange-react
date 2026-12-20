@@ -243,6 +243,8 @@ export const App: React.FC = () => {
           <SimpleMode
             participants={participants}
             session={activeSession}
+            muted={muted}
+            onToggleMute={() => setMuted((m) => !m)}
             onAssignAll={handleSimpleAssignAll}
             onReshuffle={handleSimpleReshuffle}
             onMarkCardRevealed={handleSimpleCardRevealed}
