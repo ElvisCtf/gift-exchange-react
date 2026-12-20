@@ -253,12 +253,14 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
       {/* Stage 1 & 2: Interactive Prize Wheel */}
       {(stage === 'ready-to-spin' || stage === 'spinning') && (
         <div className="comic-card rounded-3xl bg-[#FFFDF7] p-4 text-center">
-          <p className="font-display text-sm font-bold text-[#1F6F4A]">
-            {currentTurn.giver}&apos;s Turn
+          <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border-[2.5px] border-[#1E2D24] bg-[#F7C948] px-4 py-1 shadow-[2px_2px_0px_#1E2D24]">
+            <h2 className="truncate font-display text-xl font-bold leading-tight text-[#1E2D24]">
+              {currentTurn.giver}&apos;s Turn
+            </h2>
+          </div>
+          <p className="mt-1.5 text-xs font-extrabold uppercase tracking-wide text-[#1F6F4A]">
+            {stage === 'spinning' ? 'Good luck...' : 'Spin for your Secret Santa match!'}
           </p>
-          <h2 className="font-display text-2xl font-bold text-[#1E2D24]">
-            {stage === 'spinning' ? 'Good Luck...' : 'Spin for Your Match!'}
-          </h2>
 
           <div className="my-2">
             <PrizeWheelCanvas
