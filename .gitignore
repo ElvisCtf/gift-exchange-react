@@ -28,5 +28,6 @@ dist-ssr/
 *.sln
 *.sw?
 
-# Local skill artifacts
+# Local skill & agent artifacts
+.agents/
 .taste-skill/
