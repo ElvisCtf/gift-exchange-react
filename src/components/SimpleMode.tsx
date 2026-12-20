@@ -102,7 +102,7 @@ export const SimpleMode: React.FC<SimpleModeProps> = ({
           <button
             type="button"
             onClick={onBackToModes}
-            className="mt-3 text-sm font-extrabold text-[#1E2D24]/75 underline decoration-2 underline-offset-2"
+            className="comic-btn-sm mt-3 w-full rounded-2xl bg-[#FDF6E7] py-3 font-display text-sm font-bold text-[#1E2D24] active:translate-y-1"
           >
             Switch Mode
           </button>
