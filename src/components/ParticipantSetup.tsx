@@ -190,9 +190,10 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
             <button
               type="button"
               onClick={handleClearAll}
-              className="text-xs font-extrabold text-[#D63447] underline decoration-2 underline-offset-2 hover:text-[#B52335]"
+              className="comic-btn-sm inline-flex items-center gap-1.5 rounded-xl bg-[#FDECEF] px-3 py-1.5 text-xs font-extrabold text-[#D63447] hover:bg-[#D63447] hover:text-[#FFFDF7] active:translate-y-1"
             >
-              Clear All
+              <TrashSvg className="h-3.5 w-3.5" />
+              <span>Clear All</span>
             </button>
           )}
         </div>

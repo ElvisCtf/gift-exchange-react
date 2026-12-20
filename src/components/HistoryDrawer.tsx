@@ -139,13 +139,14 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
 
         {/* Footer */}
         {history.length > 0 && (
-          <div className="border-t-2 border-[#1E2D24] bg-[#FFFDF7] px-4 py-3 text-right">
+          <div className="flex justify-end border-t-2 border-[#1E2D24] bg-[#FFFDF7] px-4 py-3">
             <button
               type="button"
               onClick={onClearHistory}
-              className="text-xs font-extrabold text-[#D63447] underline decoration-2 underline-offset-2"
+              className="comic-btn-sm inline-flex items-center gap-1.5 rounded-xl bg-[#FDECEF] px-3 py-1.5 text-xs font-extrabold text-[#D63447] hover:bg-[#D63447] hover:text-[#FFFDF7] active:translate-y-0.5"
             >
-              Clear All History
+              <TrashSvg className="h-3.5 w-3.5" />
+              <span>Clear All History</span>
             </button>
           </div>
         )}
