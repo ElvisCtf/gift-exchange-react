@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
+
+  --color-ink: #1E2D24;
+  --color-cream: #FDF6E7;
+  --color-cream-deep: #F5E8CC;
+  --color-peppermint: #FFFDF7;
+  --color-cranberry: #D63447;
+  --color-cranberry-dark: #B52335;
+  --color-pine: #1F6F4A;
+  --color-pine-dark: #155336;
+  --color-gold: #F7C948;
+  --color-gold-dark: #DFAA1E;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Warm vintage comic-book paper dot texture */
+.paper-bg {
+  background-color: #FDF6E7;
+  background-image: radial-gradient(#E3D4B7 1.15px, transparent 1.15px);
+  background-size: 16px 16px;
+}
+
+/* Peppermint candy-cane diagonal trim */
+.candy-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #D63447,
+    #D63447 10px,
+    #FFFDF7 10px,
+    #FFFDF7 20px
+  );
+}
+
+.candy-stripe-pine {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1F6F4A,
+    #1F6F4A 10px,
+    #FDF6E7 10px,
+    #FDF6E7 20px
+  );
+}
+
+/* Chunky comic board-game surfaces */
+.comic-card {
+  border: 3px solid #1E2D24;
+  box-shadow: 4px 4px 0px #1E2D24;
+}
+
+.comic-card-sm {
+  border: 2.5px solid #1E2D24;
+  box-shadow: 3px 3px 0px #1E2D24;
+}
+
+.comic-btn {
+  border: 3px solid #1E2D24;
+  box-shadow: 0px 4px 0px #1E2D24;
+  transition:
+    transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.comic-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0px 5px 0px #1E2D24;
+}
+
+.comic-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0px 0px 0px #1E2D24;
+}
+
+.comic-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.comic-btn-sm {
+  border: 2.5px solid #1E2D24;
+  box-shadow: 0px 3px 0px #1E2D24;
+  transition:
+    transform 110ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 110ms ease;
+}
+
+.comic-btn-sm:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0px 0px 0px #1E2D24;
+}
+
+.comic-input {
+  border: 3px solid #1E2D24;
+  box-shadow: inset 2px 2px 0px rgba(30, 45, 36, 0.08);
+  background-color: #FFFDF7;
+}
+
+.comic-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #F7C948;
+}
+
+/* Springy reveal pop animation */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes gentleWiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-wiggle {
+  animation: gentleWiggle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .animate-wiggle {
+    animation: none !important;
+  }
+  .comic-btn,
+  .comic-btn-sm {
+    transition: none !important;
+  }
+}

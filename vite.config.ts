@@ -1,13 +1,14 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig(({ command }) => {
+export default defineConfig(({ command, mode }) => {
+  const env = loadEnv(mode, '.', '');
   // Configurable base path for GitHub Pages (e.g. '/gift-exchange-react/')
   // In local dev (`vite`), default to '/' so localhost works seamlessly.
   const rawBase =
-    process.env.VITE_BASE_PATH ??
+    env.VITE_BASE_PATH ||
     (command === 'build' ? '/gift-exchange-react/' : '/');
   const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
