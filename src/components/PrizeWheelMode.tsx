@@ -325,11 +325,16 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
             <GiftBoxIllustration className="h-18 w-18 animate-wiggle" variant="cranberry" />
           </div>
 
-          <p className="mt-4 font-display text-base font-bold text-[#1F6F4A]">
-            {currentTurn.giver}, you are Secret Santa for:
-          </p>
+          <div className="mt-4 flex flex-col items-center gap-1.5">
+            <span className="inline-block max-w-full truncate rounded-full border-[2.5px] border-[#1E2D24] bg-[#F7C948] px-4 py-0.5 font-display text-xl font-bold text-[#1E2D24] shadow-[2px_2px_0px_#1E2D24]">
+              {currentTurn.giver}
+            </span>
+            <p className="font-display text-lg font-bold text-[#1F6F4A]">
+              you are Secret Santa for:
+            </p>
+          </div>
 
-          <div className="mt-2 rounded-2xl border-[3px] border-[#1E2D24] bg-[#FDECEF] px-4 py-4 shadow-[3px_3px_0px_#1E2D24]">
+          <div className="mt-3 rounded-2xl border-[3px] border-[#1E2D24] bg-[#FDECEF] px-4 py-4 shadow-[3px_3px_0px_#1E2D24]">
             <p className="font-display text-3xl font-bold text-[#D63447]">
               {currentTurn.receiver}
             </p>
