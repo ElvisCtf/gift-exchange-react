@@ -250,45 +250,71 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
         </button>
       </div>
 
-      {/* Stage 1 & 2: Interactive Prize Wheel */}
-      {(stage === 'ready-to-spin' || stage === 'spinning') && (
-        <div className="comic-card rounded-3xl bg-[#FFFDF7] p-4 text-center">
-          <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border-[2.5px] border-[#1E2D24] bg-[#F7C948] px-4 py-1 shadow-[2px_2px_0px_#1E2D24]">
-            <h2 className="truncate font-display text-xl font-bold leading-tight text-[#1E2D24]">
-              {currentTurn.giver}&apos;s Turn
-            </h2>
+      {/* Stage 1 & 2: Final Gift Reveal (when 1 left) OR Interactive Prize Wheel */}
+      {(stage === 'ready-to-spin' || stage === 'spinning') &&
+        (remainingRecipients.length === 1 ? (
+          <div className="comic-card relative overflow-hidden rounded-3xl bg-[#FFFDF7] p-6 text-center animate-pop-in">
+            <div className="candy-stripe absolute inset-x-0 top-0 h-2.5 border-b-2 border-[#1E2D24]" />
+
+            <div className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border-[2.5px] border-[#1E2D24] bg-[#F7C948] px-4 py-1 shadow-[2px_2px_0px_#1E2D24]">
+              <h2 className="truncate font-display text-xl font-bold leading-tight text-[#1E2D24]">
+                {currentTurn.giver}&apos;s Turn
+              </h2>
+            </div>
+            <p className="mt-3 text-xs font-extrabold uppercase tracking-wide text-[#1F6F4A]">
+              Final gift left in the holiday hat!
+            </p>
+
+            <div className="mx-auto my-6 flex h-28 w-28 items-center justify-center rounded-3xl border-[3px] border-[#1E2D24] bg-[#FDECEF] shadow-[4px_4px_0px_#1E2D24]">
+              <GiftBoxIllustration className="h-20 w-20 animate-wiggle" variant="cranberry" />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSpinEnd}
+              className="comic-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-[#D63447] px-6 py-4 font-display text-xl font-bold text-[#FFFDF7] active:translate-y-1"
+            >
+              <SparkleStarSvg className="h-6 w-6" />
+              <span>Reveal Final Gift!</span>
+            </button>
           </div>
-          <p className="mt-1.5 text-xs font-extrabold uppercase tracking-wide text-[#1F6F4A]">
-            {stage === 'spinning' ? 'Good luck...' : 'Spin for your Secret Santa match!'}
-          </p>
+        ) : (
+          <div className="comic-card rounded-3xl bg-[#FFFDF7] p-4 text-center">
+            <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border-[2.5px] border-[#1E2D24] bg-[#F7C948] px-4 py-1 shadow-[2px_2px_0px_#1E2D24]">
+              <h2 className="truncate font-display text-xl font-bold leading-tight text-[#1E2D24]">
+                {currentTurn.giver}&apos;s Turn
+              </h2>
+            </div>
+            <p className="mt-1.5 text-xs font-extrabold uppercase tracking-wide text-[#1F6F4A]">
+              {stage === 'spinning' ? 'Good luck...' : 'Spin for your Secret Santa match!'}
+            </p>
 
-          <div className="my-2">
-            <PrizeWheelCanvas
-              candidates={remainingRecipients}
-              targetReceiver={currentTurn.receiver}
-              spinTrigger={spinTrigger}
-              muted={muted}
-              onSpinEnd={handleSpinEnd}
-              onCanvasTap={handleTriggerSpin}
-            />
+            <div className="my-2">
+              <PrizeWheelCanvas
+                candidates={remainingRecipients}
+                targetReceiver={currentTurn.receiver}
+                spinTrigger={spinTrigger}
+                muted={muted}
+                onSpinEnd={handleSpinEnd}
+                onCanvasTap={handleTriggerSpin}
+              />
+            </div>
+
+            <p className="mb-3 text-xs font-bold text-[#1E2D24]/65">
+              {remainingRecipients.length} recipients left in the holiday hat
+            </p>
+
+            <button
+              type="button"
+              disabled={stage === 'spinning'}
+              onClick={handleTriggerSpin}
+              className="comic-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-[#D63447] px-6 py-4 font-display text-xl font-bold text-[#FFFDF7] active:translate-y-1"
+            >
+              <SparkleStarSvg className="h-6 w-6" />
+              <span>{stage === 'spinning' ? 'Spinning...' : 'SPIN THE WHEEL!'}</span>
+            </button>
           </div>
-
-          <p className="mb-3 text-xs font-bold text-[#1E2D24]/65">
-            {remainingRecipients.length}{' '}
-            {remainingRecipients.length === 1 ? 'recipient' : 'recipients'} left in the holiday hat
-          </p>
-
-          <button
-            type="button"
-            disabled={stage === 'spinning'}
-            onClick={handleTriggerSpin}
-            className="comic-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-[#D63447] px-6 py-4 font-display text-xl font-bold text-[#FFFDF7] active:translate-y-1"
-          >
-            <SparkleStarSvg className="h-6 w-6" />
-            <span>{stage === 'spinning' ? 'Spinning...' : 'SPIN THE WHEEL!'}</span>
-          </button>
-        </div>
-      )}
+        ))}
 
       {/* Stage 4: Celebratory Match Reveal */}
       {stage === 'revealed' && (

@@ -172,14 +172,14 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rotationRef = useRef(0);
   const lastTriggerRef = useRef(0);
+  const candidatesRef = useRef(candidates);
+  const mutedRef = useRef(muted);
+  const onSpinEndRef = useRef(onSpinEnd);
   const [pointerAngle, setPointerAngle] = useState(0);
 
-  // If only 1 candidate remains (the final player), render 4 celebratory alternating slices
-  // of that final guaranteed recipient so the wheel still looks full and exciting!
-  const displaySlices =
-    candidates.length === 1
-      ? [candidates[0], candidates[0], candidates[0], candidates[0]]
-      : candidates;
+  candidatesRef.current = candidates;
+  mutedRef.current = muted;
+  onSpinEndRef.current = onSpinEnd;
 
   // Redraw wheel when slices change (idle)
   useEffect(() => {
@@ -194,8 +194,8 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
     canvas.height = size * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    drawWheel(ctx, size, displaySlices, rotationRef.current);
-  }, [displaySlices]);
+    drawWheel(ctx, size, candidates, rotationRef.current);
+  }, [candidates]);
 
   // Run physics spin animation when spinTrigger increments
   useEffect(() => {
@@ -207,6 +207,7 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const slices = candidatesRef.current;
     const size = 320;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = size * dpr;
@@ -215,9 +216,9 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
 
     const targetIdx = Math.max(
       0,
-      displaySlices.findIndex((name) => name === targetReceiver),
+      slices.findIndex((name) => name === targetReceiver),
     );
-    const count = Math.max(displaySlices.length, 1);
+    const count = Math.max(slices.length, 1);
     const arc = (Math.PI * 2) / count;
     const sliceCenter = (targetIdx + 0.5) * arc;
 
@@ -237,8 +238,8 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
     // Respect prefers-reduced-motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       rotationRef.current = targetRotation;
-      drawWheel(ctx, size, displaySlices, targetRotation);
-      onSpinEnd();
+      drawWheel(ctx, size, slices, targetRotation);
+      onSpinEndRef.current();
       return;
     }
 
@@ -258,13 +259,13 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
       const currentRot = startRotation + (targetRotation - startRotation) * eased;
       rotationRef.current = currentRot;
 
-      drawWheel(ctx, size, displaySlices, currentRot);
+      drawWheel(ctx, size, slices, currentRot);
 
       // Detect peg crossing 12 o'clock (-PI/2) to kick brass flapper & play tick
       const currentPegIndex = Math.floor((currentRot + Math.PI / 2) / pegArc);
       if (currentPegIndex !== lastPegIndex) {
         lastPegIndex = currentPegIndex;
-        playPegTick(muted);
+        playPegTick(mutedRef.current);
         setPointerAngle(-26);
         window.clearTimeout(tickTimeout);
         tickTimeout = window.setTimeout(() => setPointerAngle(0), 65);
@@ -274,7 +275,7 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
         rafId = requestAnimationFrame(animate);
       } else {
         setPointerAngle(0);
-        onSpinEnd();
+        onSpinEndRef.current();
       }
     };
 
@@ -283,7 +284,7 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
       cancelAnimationFrame(rafId);
       window.clearTimeout(tickTimeout);
     };
-  }, [spinTrigger, targetReceiver, displaySlices, muted, onSpinEnd]);
+  }, [spinTrigger, targetReceiver]);
 
   return (
     <div className="relative mx-auto flex w-full max-w-[320px] flex-col items-center pt-5">
