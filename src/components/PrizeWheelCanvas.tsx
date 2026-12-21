@@ -60,11 +60,15 @@ function drawWheel(
   ctx.translate(cx, cy);
   ctx.rotate(rotation);
 
-  // Draw wedges
+  // Draw wedges (avoid matching slice 0 color on the closing wedge when count % 4 === 1)
   for (let i = 0; i < count; i++) {
     const startAngle = i * arc;
     const endAngle = startAngle + arc;
-    const style = WEDGE_STYLES[i % WEDGE_STYLES.length];
+    const styleIndex =
+      i === count - 1 && count > 1 && i % WEDGE_STYLES.length === 0
+        ? 2
+        : i % WEDGE_STYLES.length;
+    const style = WEDGE_STYLES[styleIndex];
 
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -102,8 +106,8 @@ function drawWheel(
   ctx.strokeStyle = '#1E2D24';
   ctx.stroke();
 
-  // Brass pegs on each wedge boundary
-  const pegCount = Math.max(count, 6);
+  // Brass pegs placed strictly on each wedge boundary
+  const pegCount = count;
   const pegArc = (Math.PI * 2) / pegCount;
   for (let i = 0; i < pegCount; i++) {
     const angle = i * pegArc;
@@ -240,7 +244,7 @@ export const PrizeWheelCanvas: React.FC<PrizeWheelCanvasProps> = ({
 
     const duration = 4200;
     const startTime = performance.now();
-    const pegCount = Math.max(count, 6);
+    const pegCount = count;
     const pegArc = twoPi / pegCount;
     let lastPegIndex = Math.floor((startRotation + Math.PI / 2) / pegArc);
     let rafId = 0;
