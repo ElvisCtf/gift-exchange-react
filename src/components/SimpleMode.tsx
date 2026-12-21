@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import type { DrawSession } from '../types';
 import { formatDrawTimestamp, formatSpinTime } from '../lib/formatDate';
+import { playPeelSound, playRevealChime } from '../lib/sound';
 import {
   ClockStampSvg,
   EyeClosedSvg,
   EyeOpenSvg,
   GiftBoxIllustration,
   ShuffleArrowsSvg,
+  SoundOffSvg,
+  SoundOnSvg,
   SparkleStarSvg,
   WaxSealSvg,
 } from './CartoonIcons';
@@ -14,6 +17,8 @@ import {
 interface SimpleModeProps {
   participants: string[];
   session: DrawSession | null;
+  muted: boolean;
+  onToggleMute: () => void;
   onAssignAll: () => void;
   onReshuffle: () => void;
   onMarkCardRevealed: (index: number) => void;
@@ -24,6 +29,8 @@ interface SimpleModeProps {
 export const SimpleMode: React.FC<SimpleModeProps> = ({
   participants,
   session,
+  muted,
+  onToggleMute,
   onAssignAll,
   onReshuffle,
   onMarkCardRevealed,
@@ -48,6 +55,7 @@ export const SimpleMode: React.FC<SimpleModeProps> = ({
       return next;
     });
     if (!isCurrentlyPeeled) {
+      playPeelSound(muted);
       onMarkCardRevealed(idx);
     }
   };
@@ -55,12 +63,14 @@ export const SimpleMode: React.FC<SimpleModeProps> = ({
   const handleReshuffleClick = () => {
     setPeeledIndices(new Set());
     setShowMasterList(false);
+    playRevealChime(muted);
     onReshuffle();
   };
 
   const handleAssignClick = () => {
     setPeeledIndices(new Set());
     setShowMasterList(false);
+    playRevealChime(muted);
     onAssignAll();
   };
 
@@ -92,7 +102,7 @@ export const SimpleMode: React.FC<SimpleModeProps> = ({
           <button
             type="button"
             onClick={onBackToModes}
-            className="mt-3 text-sm font-extrabold text-[#1E2D24]/75 underline decoration-2 underline-offset-2"
+            className="comic-btn-sm mt-3 w-full rounded-2xl bg-[#FDF6E7] py-3 font-display text-sm font-bold text-[#1E2D24] active:translate-y-1"
           >
             Switch Mode
           </button>
@@ -115,14 +125,27 @@ export const SimpleMode: React.FC<SimpleModeProps> = ({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleReshuffleClick}
-                className="comic-btn-sm flex items-center gap-1.5 rounded-2xl bg-[#F7C948] px-3.5 py-2 font-display text-sm font-bold text-[#1E2D24] active:translate-y-1"
-              >
-                <ShuffleArrowsSvg className="h-4 w-4" />
-                <span>Reshuffle</span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onToggleMute}
+                  className="comic-btn-sm flex h-9 items-center gap-1 rounded-2xl bg-[#FDF6E7] px-2.5 text-xs font-extrabold text-[#1E2D24] active:translate-y-1"
+                  aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+                  title={muted ? 'Unmute sounds' : 'Mute sounds'}
+                >
+                  {muted ? <SoundOffSvg className="h-4 w-4" /> : <SoundOnSvg className="h-4 w-4" />}
+                  <span>{muted ? 'Muted' : 'SFX'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleReshuffleClick}
+                  className="comic-btn-sm flex h-9 items-center gap-1.5 rounded-2xl bg-[#F7C948] px-3 font-display text-sm font-bold text-[#1E2D24] active:translate-y-1"
+                >
+                  <ShuffleArrowsSvg className="h-4 w-4" />
+                  <span>Reshuffle</span>
+                </button>
+              </div>
             </div>
 
             {/* Privacy Cover Toggle & Master List Toggle */}

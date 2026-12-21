@@ -22,8 +22,6 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
   onContinue,
 }) => {
   const [inputValue, setInputValue] = useState('');
-  const [bulkOpen, setBulkOpen] = useState(false);
-  const [bulkText, setBulkText] = useState('');
   const [feedback, setFeedback] = useState<string | null>(null);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editDraft, setEditDraft] = useState('');
@@ -75,13 +73,6 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
       addNames(text);
       setInputValue('');
     }
-  };
-
-  const handleBulkAdd = () => {
-    if (!bulkText.trim()) return;
-    addNames(bulkText);
-    setBulkText('');
-    setBulkOpen(false);
   };
 
   const handleRemove = (index: number) => {
@@ -187,61 +178,25 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
 
         {/* Quick Actions Row */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setBulkOpen((v) => !v)}
-              className="comic-btn-sm rounded-xl bg-[#FDF6E7] px-3 py-1.5 text-xs font-extrabold text-[#1E2D24] active:translate-y-1"
-            >
-              {bulkOpen ? 'Close Paste Box' : 'Paste Multiple'}
-            </button>
-            <button
-              type="button"
-              onClick={handleFillSample}
-              className="comic-btn-sm rounded-xl bg-[#F7C948] px-3 py-1.5 text-xs font-extrabold text-[#1E2D24] active:translate-y-1"
-            >
-              Sample 8 Players
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleFillSample}
+            className="comic-btn-sm rounded-xl bg-[#F7C948] px-3 py-1.5 text-xs font-extrabold text-[#1E2D24] active:translate-y-1"
+          >
+            Sample 8 Players
+          </button>
 
           {participants.length > 0 && (
             <button
               type="button"
               onClick={handleClearAll}
-              className="text-xs font-extrabold text-[#D63447] underline decoration-2 underline-offset-2 hover:text-[#B52335]"
+              className="comic-btn-sm inline-flex items-center gap-1.5 rounded-xl bg-[#FDECEF] px-3 py-1.5 text-xs font-extrabold text-[#D63447] hover:bg-[#D63447] hover:text-[#FFFDF7] active:translate-y-1"
             >
-              Clear All
+              <TrashSvg className="h-3.5 w-3.5" />
+              <span>Clear All</span>
             </button>
           )}
         </div>
-
-        {/* Optional Bulk Paste Area */}
-        {bulkOpen && (
-          <div className="mt-3 space-y-2 rounded-2xl border-2 border-dashed border-[#1E2D24] bg-[#FDF6E7] p-3">
-            <label
-              htmlFor="bulk-names-textarea"
-              className="block text-xs font-extrabold text-[#1E2D24]"
-            >
-              Paste comma or newline-separated names:
-            </label>
-            <textarea
-              id="bulk-names-textarea"
-              rows={3}
-              value={bulkText}
-              onChange={(e) => setBulkText(e.target.value)}
-              placeholder={'Alice, Bob, Charlie\nDiana, Ethan'}
-              className="comic-input w-full rounded-xl p-2.5 text-sm font-bold text-[#1E2D24]"
-            />
-            <button
-              type="button"
-              onClick={handleBulkAdd}
-              disabled={!bulkText.trim()}
-              className="comic-btn-sm w-full rounded-xl bg-[#1F6F4A] py-2 font-display text-sm font-bold text-[#FFFDF7] active:translate-y-1"
-            >
-              Add All Pasted Names
-            </button>
-          </div>
-        )}
 
         {feedback && (
           <p

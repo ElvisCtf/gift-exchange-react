@@ -14,8 +14,6 @@ import {
 import {
   HistoryBookSvg,
   MiniWheelIllustration,
-  SoundOffSvg,
-  SoundOnSvg,
 } from './components/CartoonIcons';
 import { ConfettiBurst } from './components/ConfettiBurst';
 import { HistoryDrawer } from './components/HistoryDrawer';
@@ -204,32 +202,20 @@ export const App: React.FC = () => {
             </div>
           </button>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              className="comic-btn-sm flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDF6E7] text-[#1E2D24] active:translate-y-0.5"
-              aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
-              title={muted ? 'Unmute sounds' : 'Mute sounds'}
-            >
-              {muted ? <SoundOffSvg className="h-5 w-5" /> : <SoundOnSvg className="h-5 w-5" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setHistoryOpen(true)}
-              className="comic-btn-sm relative flex h-10 items-center gap-1.5 rounded-xl bg-[#F7C948] px-3 font-display text-sm font-bold text-[#1E2D24] active:translate-y-0.5"
-              aria-label={`Open Past Draws history (${history.length})`}
-            >
-              <HistoryBookSvg className="h-4 w-4" />
-              <span>History</span>
-              {history.length > 0 && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-[#1E2D24] bg-[#FFFDF7] px-1 text-[10px] font-extrabold text-[#D63447]">
-                  {history.length}
-                </span>
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(true)}
+            className="comic-btn-sm relative flex h-10 items-center gap-1.5 rounded-xl bg-[#F7C948] px-3 font-display text-sm font-bold text-[#1E2D24] active:translate-y-0.5"
+            aria-label={`Open Past Draws history (${history.length})`}
+          >
+            <HistoryBookSvg className="h-4 w-4" />
+            <span>History</span>
+            {history.length > 0 && (
+              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-[#1E2D24] bg-[#FFFDF7] px-1 text-[10px] font-extrabold text-[#D63447]">
+                {history.length}
+              </span>
+            )}
+          </button>
         </div>
       </header>
 
@@ -257,6 +243,8 @@ export const App: React.FC = () => {
           <SimpleMode
             participants={participants}
             session={activeSession}
+            muted={muted}
+            onToggleMute={() => setMuted((m) => !m)}
             onAssignAll={handleSimpleAssignAll}
             onReshuffle={handleSimpleReshuffle}
             onMarkCardRevealed={handleSimpleCardRevealed}
@@ -269,6 +257,7 @@ export const App: React.FC = () => {
           <PrizeWheelMode
             session={activeSession}
             muted={muted}
+            onToggleMute={() => setMuted((m) => !m)}
             onSpinRevealed={handleWheelSpinRevealed}
             onAdvanceTurn={handleWheelAdvanceTurn}
             onStartNewDraw={handleStartNewDraw}
