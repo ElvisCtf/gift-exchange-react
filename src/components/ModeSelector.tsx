@@ -63,13 +63,13 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
           </div>
           <div className="min-w-0 flex-1">
             <span className="inline-block rounded-lg border-2 border-[#1E2D24] bg-[#D63447] px-2 py-0.5 font-display text-xs font-bold text-[#FFFDF7]">
-              Mode 2 • Pass &amp; Spin
+              Mode 2 • Live Spin
             </span>
             <h3 className="mt-1 font-display text-xl font-bold text-[#1E2D24]">
               Prize Wheel Mode
             </h3>
             <p className="mt-1 text-sm font-semibold leading-snug text-[#1E2D24]/75">
-              Pass the phone and spin the holiday game-show wheel one player at a time with confetti &amp; privacy screens.
+              Watch together and spin the holiday game-show wheel one player at a time with confetti &amp; live reveals.
             </p>
           </div>
         </div>

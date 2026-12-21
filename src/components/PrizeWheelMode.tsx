@@ -5,9 +5,7 @@ import { playRevealChime } from '../lib/sound';
 import {
   ArrowRightSvg,
   ClockStampSvg,
-  EyeOpenSvg,
   GiftBoxIllustration,
-  LockShieldSvg,
   SoundOffSvg,
   SoundOnSvg,
   SparkleStarSvg,
@@ -46,8 +44,6 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
     return 'ready-to-spin';
   });
   const [spinTrigger, setSpinTrigger] = useState(0);
-  const [confirmMasterOpen, setConfirmMasterOpen] = useState(false);
-  const [masterRevealed, setMasterRevealed] = useState(false);
 
   // Remaining unclaimed recipients on the wheel:
   // Anyone already revealed in earlier turns is removed!
@@ -97,7 +93,7 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
             All Gifts Assigned!
           </h2>
           <p className="mt-1 text-sm font-semibold text-[#1E2D24]/75">
-            Everyone has spun the wheel and received their secret match. This draw is archived in Past Draws.
+            Everyone has their match! This draw is archived in Past Draws.
           </p>
 
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E2D24] bg-[#F7C948] px-3 py-1 text-xs font-extrabold text-[#1E2D24] shadow-[2px_2px_0px_#1E2D24]">
@@ -105,87 +101,36 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
             <span>Completed {formatDrawTimestamp(session.completedAt ?? session.updatedAt)}</span>
           </div>
 
-          {/* Hidden Master List behind confirmation prompt */}
-          {!masterRevealed ? (
-            <div className="mt-5">
-              {!confirmMasterOpen ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmMasterOpen(true)}
-                  className="comic-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FDF6E7] px-5 py-3.5 font-display text-base font-bold text-[#1E2D24] active:translate-y-1"
-                >
-                  <LockShieldSvg className="h-5 w-5" />
-                  <span>Unlock Host Master List</span>
-                </button>
-              ) : (
-                <div className="rounded-2xl border-[2.5px] border-[#1E2D24] bg-[#FDECEF] p-4 text-left animate-pop-in">
-                  <p className="font-display text-base font-bold text-[#D63447]">
-                    Spoiler Warning!
-                  </p>
-                  <p className="mt-1 text-xs font-bold text-[#1E2D24]/80">
-                    This reveals every player&apos;s Secret Santa match. Make sure nobody else is peeking!
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setConfirmMasterOpen(false)}
-                      className="comic-btn-sm rounded-xl bg-[#FFFDF7] py-2 font-display text-sm font-bold text-[#1E2D24] active:translate-y-1"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMasterRevealed(true);
-                        setConfirmMasterOpen(false);
-                      }}
-                      className="comic-btn-sm flex items-center justify-center gap-1 rounded-xl bg-[#D63447] py-2 font-display text-sm font-bold text-[#FFFDF7] active:translate-y-1"
-                    >
-                      <EyeOpenSvg className="h-4 w-4" />
-                      <span>Reveal All</span>
-                    </button>
-                  </div>
-                </div>
-              )}
+          {/* Direct Master List for group viewing */}
+          <div className="mt-5 rounded-2xl border-[2.5px] border-[#1E2D24] bg-[#FDF6E7] p-4 text-left animate-pop-in">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#1E2D24]/25 pb-2">
+              <h3 className="font-display text-lg font-bold text-[#1E2D24]">
+                Master List
+              </h3>
+              <span className="text-[11px] font-extrabold text-[#1E2D24]/60">
+                Started {formatDrawTimestamp(session.createdAt)}
+              </span>
             </div>
-          ) : (
-            <div className="mt-5 rounded-2xl border-[2.5px] border-[#1E2D24] bg-[#FDF6E7] p-4 text-left animate-pop-in">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#1E2D24]/25 pb-2.5">
-                <h3 className="font-display text-lg font-bold text-[#1E2D24]">
-                  Master List
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setMasterRevealed(false)}
-                  className="text-xs font-extrabold text-[#D63447] underline"
+            <ul className="mt-2 divide-y-2 divide-dashed divide-[#1E2D24]/15">
+              {session.assignments.map((item, idx) => (
+                <li
+                  key={`${item.giver}-${idx}`}
+                  className="flex items-center justify-between gap-2 py-2 text-sm font-bold"
                 >
-                  Hide
-                </button>
-              </div>
-              <p className="mt-1.5 text-[11px] font-extrabold text-[#1E2D24]/65">
-                Draw started: {formatDrawTimestamp(session.createdAt)}
-              </p>
-              <ul className="mt-2 divide-y-2 divide-dashed divide-[#1E2D24]/15">
-                {session.assignments.map((item, idx) => (
-                  <li
-                    key={`${item.giver}-${idx}`}
-                    className="flex items-center justify-between gap-2 py-2 text-sm font-bold"
-                  >
-                    <span className="truncate">
-                      <strong className="font-display text-base">{item.giver}</strong>
-                      <span className="mx-1.5 text-[#1E2D24]/55">→</span>
-                      <strong className="font-display text-base text-[#D63447]">
-                        {item.receiver}
-                      </strong>
-                    </span>
-                    <span className="shrink-0 text-[11px] font-bold text-[#1E2D24]/55">
-                      {formatSpinTime(item.revealedAt)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+                  <span className="truncate">
+                    <strong className="font-display text-base">{item.giver}</strong>
+                    <span className="mx-1.5 text-[#1E2D24]/55">→</span>
+                    <strong className="font-display text-base text-[#D63447]">
+                      {item.receiver}
+                    </strong>
+                  </span>
+                  <span className="shrink-0 text-[11px] font-bold text-[#1E2D24]/55">
+                    {formatSpinTime(item.revealedAt)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <button
@@ -347,17 +292,13 @@ export const PrizeWheelMode: React.FC<PrizeWheelModeProps> = ({
             </p>
           )}
 
-          <p className="mt-2 text-xs font-bold text-[#1E2D24]/70">
-            Memorize this name, then hide it before passing the phone!
-          </p>
-
           <button
             type="button"
             onClick={handleNextPlayer}
             className="comic-btn mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1F6F4A] px-6 py-4 font-display text-lg font-bold text-[#FFFDF7] active:translate-y-1"
           >
             <span>
-              {nextTurn ? `Hide & Pass to ${nextTurn.giver}` : 'Hide & Finish Draw'}
+              {nextTurn ? `Next: ${nextTurn.giver}` : 'Finish Draw'}
             </span>
             <ArrowRightSvg className="h-5 w-5" />
           </button>
