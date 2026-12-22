@@ -96,10 +96,10 @@ export const InstallPromptBanner: React.FC = () => {
           <button
             type="button"
             onClick={handleDismiss}
-            className="px-1.5 text-xs font-extrabold text-[#1E2D24]/70 hover:text-[#1E2D24]"
+            className="comic-btn-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFFDF7] font-display text-xl font-bold leading-none text-[#1E2D24] active:translate-y-0.5"
             aria-label="Dismiss install banner"
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </div>
       </div>
@@ -121,10 +121,10 @@ export const InstallPromptBanner: React.FC = () => {
         <button
           type="button"
           onClick={handleDismiss}
-          className="shrink-0 px-1.5 text-sm font-extrabold text-[#1E2D24]/60"
+          className="comic-btn-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDF6E7] font-display text-xl font-bold leading-none text-[#1E2D24] active:translate-y-0.5"
           aria-label="Dismiss iOS install tip"
         >
-          ×
+          <span aria-hidden="true">×</span>
         </button>
       </div>
     );
