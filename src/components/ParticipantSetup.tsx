@@ -7,6 +7,7 @@ import {
   HollyBadgeSvg,
   PencilSvg,
   PlusSvg,
+  ShuffleArrowsSvg,
   TrashSvg,
 } from './CartoonIcons';
 
@@ -124,6 +125,21 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
     setEditingIndex(null);
   };
 
+  const handleShuffle = () => {
+    if (participants.length < 2) return;
+    const next = [...participants];
+    for (let attempt = 0; attempt < 5; attempt++) {
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      if (next.some((name, idx) => name !== participants[idx])) break;
+    }
+    onChangeParticipants(next);
+    setEditingIndex(null);
+    setFeedback(null);
+  };
+
   const isReady = participants.length >= 3;
 
   return (
@@ -210,15 +226,28 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
 
       {/* Gift Tag Chips Board */}
       <div className="comic-card rounded-3xl bg-[#FFFDF7] p-4">
-        <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-display text-lg font-bold text-[#1E2D24]">Gift Tags</h3>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E2D24] px-3 py-1 font-display text-sm font-bold shadow-[2px_2px_0px_#1E2D24] ${
-              isReady ? 'bg-[#1F6F4A] text-[#FFFDF7]' : 'bg-[#F7C948] text-[#1E2D24]'
-            }`}
-          >
-            {participants.length} {participants.length === 1 ? 'Player' : 'Players'} In
-          </span>
+          <div className="flex items-center gap-2">
+            {participants.length >= 2 && (
+              <button
+                type="button"
+                onClick={handleShuffle}
+                className="comic-btn-sm inline-flex items-center gap-1 rounded-xl bg-[#FDF6E7] px-2.5 py-1 text-xs font-extrabold text-[#1E2D24] hover:bg-[#F7C948] active:translate-y-0.5"
+                aria-label="Shuffle gift tag order"
+              >
+                <ShuffleArrowsSvg className="h-3.5 w-3.5" />
+                <span>Shuffle</span>
+              </button>
+            )}
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E2D24] px-3 py-1 font-display text-sm font-bold shadow-[2px_2px_0px_#1E2D24] ${
+                isReady ? 'bg-[#1F6F4A] text-[#FFFDF7]' : 'bg-[#F7C948] text-[#1E2D24]'
+              }`}
+            >
+              {participants.length} {participants.length === 1 ? 'Player' : 'Players'} In
+            </span>
+          </div>
         </div>
 
         {participants.length === 0 ? (
