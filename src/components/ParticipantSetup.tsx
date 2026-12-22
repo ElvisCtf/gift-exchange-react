@@ -233,7 +233,7 @@ export const ParticipantSetup: React.FC<ParticipantSetupProps> = ({
               <button
                 type="button"
                 onClick={handleShuffle}
-                className="comic-btn-sm inline-flex items-center gap-1 rounded-xl bg-[#FDF6E7] px-2.5 py-1 text-xs font-extrabold text-[#1E2D24] hover:bg-[#F7C948] active:translate-y-0.5"
+                className="comic-btn-sm inline-flex items-center gap-1 rounded-xl bg-[#FDF6E7] px-2.5 py-1 text-xs font-extrabold text-[#1E2D24] active:translate-y-0.5"
                 aria-label="Shuffle gift tag order"
               >
                 <ShuffleArrowsSvg className="h-3.5 w-3.5" />
