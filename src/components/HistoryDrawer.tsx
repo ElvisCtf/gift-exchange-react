@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { DrawSession } from '../types';
 import { formatDrawTimestamp, formatSpinTime } from '../lib/formatDate';
 import { ClockStampSvg, EyeOpenSvg, HistoryBookSvg, TrashSvg } from './CartoonIcons';
@@ -20,16 +20,29 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
 }) => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
     <div
+      onClick={onClose}
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#1E2D24]/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Past Draws History"
     >
-      <div className="comic-card flex max-h-[86dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-[#FDF6E7] sm:rounded-3xl animate-pop-in">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="comic-card flex max-h-[86dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-[#FDF6E7] sm:rounded-3xl animate-pop-in"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b-[3px] border-[#1E2D24] bg-[#F7C948] px-5 py-4">
           <div className="flex items-center gap-2">
