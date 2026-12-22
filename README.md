@@ -2,6 +2,8 @@
 
 A mobile-first, 100% offline-capable **React 19 Progressive Web App (PWA)** styled like a tactile vintage Christmas comic board game. Built with **React 19**, **Vite**, **Tailwind CSS v4**, and **vite-plugin-pwa**.
 
+**Live App:** https://elvisctf.github.io/gift-exchange-react/
+
 ---
 
 ## Key Features
